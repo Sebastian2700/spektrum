@@ -1,0 +1,85 @@
+/* Rammen (margener), afstand mellem sektioner, 12-kolonners gitter og swipe-rækker. */
+
+.ramme {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+main {
+  padding-top: 40px;
+}
+
+/* Afstand mellem sektioner på en side */
+main > * + * {
+  margin-top: var(--sektion);
+}
+
+/* 12 kolonner på desktop, ellers én kolonne */
+.gitter {
+  display: grid;
+  gap: var(--s24);
+}
+
+@media (min-width: 1024px) {
+  main {
+    padding-top: var(--s80);
+  }
+
+  .gitter {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--s24);
+  }
+}
+
+/* Titel og intro side om side (fx Arkiv, Journal, FAQ) */
+.sidetop {
+  display: grid;
+  gap: var(--s24);
+}
+
+.titel {
+  display: grid;
+  gap: var(--s8);
+  align-content: start;
+}
+
+@media (min-width: 1024px) {
+  .sidetop {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--s24);
+    align-items: start;
+  }
+
+  .sidetop .titel {
+    grid-column: 1 / 8;
+  }
+
+  .sidetop .intro {
+    grid-column: 8 / 13;
+  }
+}
+
+/* ---------- 11. Swipe-række (mobil) ---------- */
+
+.swipe {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--s24)) / 2);
+  gap: var(--s24);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.swipe > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  .swipe {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    overflow: visible;
+  }
+}

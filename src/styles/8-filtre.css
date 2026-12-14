@@ -1,0 +1,69 @@
+/* Filtrene i Arkiv og Journal. */
+
+.filtre {
+  display: grid;
+  gap: var(--s32);
+  margin-top: var(--s48);
+}
+
+.filter-raekke {
+  display: grid;
+  grid-template-columns: 67.5px 1fr;
+  column-gap: var(--s24);
+  align-items: start;
+}
+
+/* Labelen (TYPE, ÅR) flugter med første linje af valg */
+.filter-raekke > .etiket {
+  padding-top: var(--s8);
+}
+
+/* Valgene brydes over på flere linjer, så alle ord altid kan læses */
+.filter-raekke ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s8) var(--s24);
+}
+
+.filter {
+  position: relative;
+  padding: var(--s8) 0;
+  background: none;
+  border: 0;
+  color: var(--dyb-vin);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Aktivt filter: vin og en linje over ordet (som menuen) */
+.filter[aria-pressed='true'],
+.filter[aria-current='true'] {
+  color: var(--vin);
+  font-weight: 500;
+}
+
+.filter[aria-pressed='true']::before,
+.filter[aria-current='true']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--vin);
+}
+
+@media (min-width: 1024px) {
+  .filter-raekke {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .filter-raekke > .etiket {
+    grid-column: 1 / 3;
+  }
+
+  .filter-raekke ul {
+    grid-column: 3 / 13;
+  }
+}
