@@ -1,0 +1,64 @@
+/* Fotos (4:5 og 2:1) og lyset, der glider over billederne. */
+
+.foto {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--aske);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto--4x5 {
+  aspect-ratio: 4 / 5;
+}
+
+.foto--2x1 {
+  aspect-ratio: 2 / 1;
+}
+
+.billedtekst {
+  margin-top: var(--s16);
+}
+
+/* Lyset: en langsom stribe, der glider hen over billedet.
+   "lys" = kun desktop. "lys lys--altid" = også mobil (sidens første store billede). */
+.lys::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, var(--gloed), transparent);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  display: none;
+  animation: lys 24s ease-in-out 3s infinite;
+}
+
+.lys--altid::after {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .lys::after {
+    display: block;
+  }
+}
+
+@keyframes lys {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(450%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lys::after {
+    animation: none;
+    display: none;
+  }
+}
