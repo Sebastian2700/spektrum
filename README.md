@@ -29,7 +29,7 @@ prisestimater og henvende sig om specialdesignede smykker.
 Projektet kræver Node.js og npm.
 
 ```bash
-git clone https://github.com/monataherzadeh/spektrum.git
+git clone https://github.com/spektrum-eksamen/spektrum.git
 cd spektrum
 npm install
 npm run dev
