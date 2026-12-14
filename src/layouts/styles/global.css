@@ -1,0 +1,20 @@
+/* 
+   SPEKTRUM — styles
+   Skrevet mobil først: grundreglerne gælder mobil,
+   og @media (min-width: 1024px) tilføjer desktop.
+   
+
+   Filerne er delt op efter emne. Rækkefølgen betyder noget:
+   tokens først, så alt andet kan bruge variablerne.
+   Astro samler dem til én lille CSS-fil, når sitet bygges.
+    */
+
+@import "./0-skrifttyper.css";
+@import "./1-tokens.css";
+@import "./2-grundlag.css";
+@import "./3-tekst.css";
+@import "./4-layout.css";
+@import "./5-billeder.css";
+@import "./6-knapper-og-links.css";
+@import "./7-elementer.css";
+@import "./8-filtre.css";

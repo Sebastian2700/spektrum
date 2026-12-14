@@ -1,0 +1,87 @@
+/* ... */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ben);
+  color: var(--dyb-vin);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vin);
+  outline-offset: 4px;
+}
+
+.skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.spring-over {
+  position: absolute;
+  left: var(--margen);
+  top: -100px;
+  background: var(--vin);
+  color: var(--papir);
+  padding: var(--s12) var(--s16);
+  z-index: 100;
+}
+
+.spring-over:focus {
+  top: var(--s8);
+}
+
+/* Vis kun på den ene skærmstørrelse (mobil først: skjul desktop-indhold, vis det fra 1024 px).
+   Brug klasserne på et element uden egen display-regel; læg ellers en <div> omkring. */
+.kun-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .kun-desktop {
+    display: revert;
+  }
+
+  .kun-mobil {
+    display: none;
+  }
+}
