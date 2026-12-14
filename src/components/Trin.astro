@@ -1,0 +1,54 @@
+---
+// "Sådan foregår det": tre trin fra idé til smykke.
+const trin = [
+  { nr: '01', titel: 'Sig hej', tekst: 'Skriv med en idé eller et SPKTRM-nummer, du kan lide. Fortæl gerne metal, størrelse og hvad smykket skal bruges til.' },
+  { nr: '02', titel: 'Et forslag', tekst: 'Jonas svarer selv med et forslag til form, sten, metal og pris.' },
+  { nr: '03', titel: 'Smykket bliver lavet', tekst: 'Når I er enige, laver Jonas smykket i hånden i sit værksted i København.' },
+];
+---
+
+<section class="trin ramme" aria-labelledby="trin-titel">
+  <h2 class="etiket" id="trin-titel">Sådan foregår det</h2>
+  <ol class="trin__liste">
+    {trin.map((t) => (
+      <li>
+        <p class="etiket">{t.nr}</p>
+        <h3 class="h3">{t.titel}</h3>
+        <p>{t.tekst}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .trin__liste {
+    display: grid;
+    gap: var(--s24);
+    margin-top: var(--s24);
+    padding: 0;
+    list-style: none;
+  }
+
+  .trin__liste li {
+    display: grid;
+    gap: var(--s8);
+    align-content: start;
+    border-top: var(--linje);
+    padding-top: var(--s16);
+  }
+
+  .trin__liste .h3 {
+    margin-bottom: var(--s8);
+  }
+
+  @media (min-width: 1024px) {
+    .trin__liste {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .trin__liste p:last-child {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+</style>

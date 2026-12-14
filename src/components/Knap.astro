@@ -1,0 +1,18 @@
+---
+import Pil from './Pil.astro';
+// Knap. type="udfyldt" kun til SIG HEJ og SEND. Ellers "omrids".
+const { href, type = 'omrids', knap = false } = Astro.props;
+const klasse = `knap knap--${type}`;
+---
+
+{knap ? (
+  <button class={klasse} type="submit">
+    <span><slot /></span>
+    <span class="knap__pil"><Pil /></span>
+  </button>
+) : (
+  <a class={klasse} href={href}>
+    <span><slot /></span>
+    <span class="knap__pil"><Pil /></span>
+  </a>
+)}

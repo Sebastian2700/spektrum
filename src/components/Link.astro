@@ -1,0 +1,10 @@
+---
+import Pil from './Pil.astro';
+// Understreget tekstlink i vin. pil={false} fjerner pilen (fx i brødkrummen).
+const { href, pil = true } = Astro.props;
+---
+
+<a class="link" href={href}>
+  <slot />
+  {pil && <span class="link__pil"><Pil /></span>}
+</a>

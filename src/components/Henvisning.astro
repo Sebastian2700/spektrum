@@ -1,0 +1,11 @@
+---
+// "Spørgsmål? FAQ →": kun det klikbare ord er link.
+import Link from './Link.astro';
+
+const { tekst = 'Spørgsmål?' } = Astro.props;
+---
+
+<p class="henvisning">
+  <span>{tekst}</span>
+  <Link href="/faq/">FAQ</Link>
+</p>
