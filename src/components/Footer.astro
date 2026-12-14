@@ -1,0 +1,138 @@
+---
+import Pil from './Pil.astro';
+// Footer: samme logik som headeren, derfor uden numre.
+import Logo from './Logo.astro';
+
+const kolonner = [
+  {
+    titel: 'Arkiv',
+    links: [
+      { navn: '2026', href: '/arkiv/#aar-2026' },
+      { navn: '2025', href: '/arkiv/#aar-2025' },
+      { navn: '2024', href: '/arkiv/#aar-2024' },
+      { navn: '2023', href: '/arkiv/#aar-2023' },
+    ],
+  },
+  {
+    titel: 'Spektrum',
+    links: [
+      { navn: 'Forside', href: '/' },
+      { navn: 'Om Jonas', href: '/om/' },
+      { navn: 'Journal', href: '/journal/' },
+      { navn: 'Sig hej', href: '/sig-hej/' },
+    ],
+  },
+  {
+    titel: 'Hjælp',
+    links: [{ navn: 'FAQ', href: '/faq/' }],
+  },
+  {
+    titel: 'Følg',
+    links: [{ navn: 'Instagram', href: 'https://www.instagram.com/' }],
+  },
+];
+
+// Mobil: én kompakt række links
+const mobilLinks = [
+  { navn: 'Forside', href: '/' },
+  { navn: 'Arkiv', href: '/arkiv/' },
+  { navn: 'Journal', href: '/journal/' },
+  { navn: 'Om Jonas', href: '/om/' },
+  { navn: 'Sig hej', href: '/sig-hej/' },
+  { navn: 'FAQ', href: '/faq/' },
+  { navn: 'Instagram', href: 'https://www.instagram.com/' },
+];
+---
+
+<footer class="footer ramme">
+  <nav class="footer__links" aria-label="Footer">
+    <div class="kun-mobil">
+      <ul class="footer__mobil">
+        {mobilLinks.map((l) => <li><a href={l.href}>{l.navn}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="kun-desktop">
+      <div class="footer__kolonner">
+        {kolonner.map((k) => (
+          <div>
+            <p class="etiket footer__titel">{k.titel}</p>
+            <ul>
+              {k.links.map((l) => <li><a href={l.href}>{l.navn}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </nav>
+
+  <div class="footer__logo">
+    <Logo />
+  </div>
+
+  <div class="footer__bund etiket">
+    <p>© 2026 Spektrum</p>
+    <a href="#indhold">Til toppen <Pil retning="op" /></a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--sektion);
+  }
+
+  .footer__links {
+    border-top: var(--linje);
+    padding-top: var(--s32);
+  }
+
+  .footer a {
+    text-decoration: none;
+    color: var(--dyb-vin);
+  }
+
+  .footer__mobil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s8) var(--s24);
+  }
+
+  .footer__logo {
+    display: block;
+    color: var(--aske);
+    margin: var(--s48) 0;
+  }
+
+  .footer__bund {
+    display: flex;
+    justify-content: space-between;
+    border-top: var(--linje);
+    padding: var(--s16) 0 var(--s32);
+  }
+
+  @media (min-width: 1024px) {
+    .footer__kolonner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: var(--s24);
+    }
+
+    .footer__titel {
+      margin-bottom: var(--s16);
+    }
+
+    .footer__kolonner li + li {
+      margin-top: var(--s8);
+    }
+
+    .footer__logo {
+      margin: var(--s64) 0 var(--s16);
+    }
+  }
+
+  @media (hover: hover) {
+    .footer a:hover {
+      color: var(--vin);
+    }
+  }
+</style>

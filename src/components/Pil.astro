@@ -1,0 +1,16 @@
+---
+// Pilen fra Figma, tegnet som SVG.
+// DM Mono har ingen pile, så browseren ville ellers vælge en anden skrift.
+// Som SVG ser pilen ens ud på alle enheder. Størrelsen følger teksten (em), farven følger teksten (currentColor).
+const { retning = 'hoejre' } = Astro.props;
+---
+
+{retning === 'op' ? (
+  <svg class="pil pil--op" viewBox="0 0 5 14" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M1.92 13.84V2.18C1.49333 2.54 0.853333 2.92667 0 3.34V2.64C0.493333 2.21333 0.92 1.78 1.28 1.34C1.64 0.9 1.93333 0.453333 2.16 0H2.52C2.74667 0.453333 3.04 0.9 3.4 1.34C3.76 1.78 4.18667 2.21333 4.68 2.64V3.34C4.26667 3.14 3.9 2.94667 3.58 2.76C3.26 2.56 2.98667 2.36667 2.76 2.18V13.84H1.92Z" />
+  </svg>
+) : (
+  <svg class="pil" viewBox="0 0 14 5" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M10.5 4.68005C10.7 4.25339 10.8934 3.88005 11.08 3.56005C11.28 3.24005 11.4734 2.97339 11.66 2.76005H4.43459e-05V1.92005H11.66C11.4734 1.69339 11.28 1.42005 11.08 1.10005C10.8934 0.780053 10.7 0.413386 10.5 5.34058e-05H11.2C12.04 0.973387 12.92 1.69339 13.84 2.16005V2.52005C12.92 2.97339 12.04 3.69339 11.2 4.68005H10.5Z" />
+  </svg>
+)}
