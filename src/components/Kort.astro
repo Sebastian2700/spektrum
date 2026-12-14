@@ -1,0 +1,88 @@
+---
+// Arkivkort: foto 4:5, nummer og type. Hover (kun mus): billedet zoomer let,
+// linjen vokser, og lyset glider over.
+import { billedeAf, linkTil } from '../lib/data.js';
+
+const { smykke, lazy = true } = Astro.props;
+---
+
+<a class="kort" href={linkTil(smykke)} data-type={smykke.type} data-aar={smykke.aar}>
+  <div class="foto foto--4x5 kort__foto">
+    <img
+      src={billedeAf(smykke, 1, true)}
+      alt={`SPKTRM ${smykke.nummer}, ${smykke.type.toLowerCase()} i ${smykke.metal}`}
+      width="640"
+      height="800"
+      loading={lazy ? 'lazy' : 'eager'}
+      decoding="async"
+    />
+  </div>
+  <span class="kort__linje" aria-hidden="true"></span>
+  <span class="etiket kort__nr">SPKTRM {smykke.nummer}</span>
+  <span class="kort__type">{smykke.type}, {smykke.metal}</span>
+</a>
+
+<style>
+  .kort {
+    display: block;
+    text-decoration: none;
+    color: var(--dyb-vin);
+  }
+
+  .kort__linje {
+    display: block;
+    height: 2px;
+    width: 0;
+    margin: var(--s4) auto var(--s8);
+    background: var(--vin);
+    transition: width 0.4s ease-out;
+  }
+
+  .kort__nr,
+  .kort__type {
+    display: block;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .kort__foto img {
+    transition: transform 0.4s ease-out;
+  }
+
+  /* Lyset i kortet */
+  .kort__foto::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, var(--gloed), transparent);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    transition: transform 0.8s ease-out;
+  }
+
+  @media (hover: hover) {
+    .kort:hover .kort__foto img {
+      transform: scale(1.04);
+    }
+
+    .kort:hover .kort__linje {
+      width: 100%;
+    }
+
+    .kort:hover .kort__foto::after {
+      transform: translateX(450%);
+      transition: transform 10s ease-in-out 0.4s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kort__foto img,
+    .kort__foto::after {
+      transition: none;
+    }
+  }
+</style>

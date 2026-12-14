@@ -1,0 +1,72 @@
+---
+import Pil from './Pil.astro';
+// NÆSTE: fører videre til næste side i rækkefølgen.
+const { href, ord, tekst } = Astro.props;
+---
+
+<nav class="naeste ramme" aria-label="Næste side">
+  <div class="naeste__indre">
+    <div>
+      <p class="etiket">Næste</p>
+      <a class="naeste__link" href={href}>
+        <span class="naeste__ord">{ord}</span>
+        <span class="naeste__pil"><Pil /></span>
+      </a>
+    </div>
+    <p class="naeste__tekst">{tekst}</p>
+  </div>
+</nav>
+
+<style>
+  .naeste__indre {
+    display: grid;
+    gap: var(--s16);
+    border-top: var(--linje);
+    padding-top: 40px;
+  }
+
+  .naeste__link {
+    display: inline-flex;
+    gap: var(--s24);
+    align-items: baseline;
+    margin-top: var(--s8);
+    color: var(--vin);
+    text-decoration: none;
+  }
+
+  .naeste__ord {
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.1em;
+  }
+
+  .naeste__pil {
+    font-family: var(--mono);
+    font-weight: 300;
+    font-size: 32px;
+    transition: transform 0.2s ease-out;
+  }
+
+  @media (hover: hover) {
+    .naeste__link:hover .naeste__pil {
+      transform: translateX(8px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .naeste__indre {
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--s24);
+      align-items: end;
+    }
+
+    .naeste__indre > div {
+      grid-column: 1 / 7;
+    }
+
+    .naeste__tekst {
+      grid-column: 7 / 13;
+    }
+  }
+</style>
