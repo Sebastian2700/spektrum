@@ -1,0 +1,209 @@
+---
+import Pil from './Pil.astro';
+// Header: logo + menu. Den aktive side har en linje over ordet.
+// Mobil: menuen er et <details>-element, så den åbner og lukker uden JavaScript.
+import Logo from './Logo.astro';
+
+const { aktiv } = Astro.props;
+
+const menu = [
+  { navn: 'Arkiv', href: '/arkiv/', foto: '/images/site/menu-arkiv.webp' },
+  { navn: 'Journal', href: '/journal/', foto: '/images/site/menu-journal.webp' },
+  { navn: 'Om', href: '/om/', foto: '/images/site/menu-om.webp' },
+  { navn: 'Sig hej', href: '/sig-hej/', foto: '/images/site/menu-sighej.webp' },
+];
+---
+
+<header class="header">
+  <div class="ramme">
+    <div class="header__indre">
+      <a class="header__logo" href="/" aria-label="SPEKTRUM, til forsiden">
+        <Logo />
+      </a>
+
+      <!-- Desktop -->
+      <nav class="header__nav kun-desktop" aria-label="Hovedmenu">
+        <ul>
+          {menu.map((punkt) => (
+            <li>
+              <a href={punkt.href} aria-current={aktiv === punkt.navn ? 'page' : undefined}>{punkt.navn}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Mobil -->
+      <details class="mobilmenu kun-mobil">
+        <summary class="etiket">
+          <span class="mobilmenu__aaben">Menu</span>
+          <span class="mobilmenu__luk">Luk</span>
+        </summary>
+        <nav class="mobilmenu__panel" aria-label="Hovedmenu">
+          <ul>
+            {menu.map((punkt) => (
+              <li>
+                <a href={punkt.href} aria-current={aktiv === punkt.navn ? 'page' : undefined}>
+                  <img src={punkt.foto} alt="" width="64" height="80" loading="lazy" />
+                  <span>{punkt.navn}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="link" href="/faq/">FAQ <span class="link__pil"><Pil /></span></a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--ben);
+  }
+
+  .header__indre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 74px;
+    border-bottom: var(--linje);
+  }
+
+  .header__logo {
+    display: block;
+    width: 104px;
+    color: var(--dyb-vin);
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--dyb-vin);
+  }
+
+  a[aria-current='page'] {
+    color: var(--vin);
+  }
+
+  /* ---------- Mobilmenu ---------- */
+
+  .mobilmenu summary {
+    padding: var(--s12) 0;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobilmenu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Skift mellem "Menu" og "Luk" */
+  .mobilmenu__luk,
+  .mobilmenu[open] .mobilmenu__aaben {
+    display: none;
+  }
+
+  .mobilmenu[open] .mobilmenu__luk {
+    display: inline;
+  }
+
+  .mobilmenu__panel {
+    position: fixed;
+    inset: 74px 0 0 0;
+    padding: 0 var(--margen) var(--s48);
+    background: var(--ben);
+    overflow-y: auto;
+  }
+
+  /* Headerens linje er den øverste linje i menuen */
+  .mobilmenu__panel ul {
+    margin-bottom: var(--s48);
+  }
+
+  /* Hvert menupunkt: lille foto + ord, adskilt af en linje */
+  .mobilmenu__panel ul a {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: var(--s32);
+    align-items: center;
+    padding: var(--s16) 0;
+    border-bottom: var(--linje);
+    font-family: var(--mono);
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -0.1em;
+    text-transform: uppercase;
+  }
+
+  .mobilmenu__panel img {
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--aske);
+  }
+
+  .mobilmenu__panel .link {
+    color: var(--vin);
+  }
+
+  /* ---------- Desktop ---------- */
+
+  @media (min-width: 1024px) {
+    .header__indre {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: var(--s24);
+      height: 96px;
+    }
+
+    .header__logo {
+      grid-column: 1 / 3;
+      width: 112px;
+    }
+
+    .header__nav {
+      grid-column: 7 / 13;
+    }
+
+    .header__nav ul {
+      display: flex;
+      gap: 40px;
+    }
+
+    .header__nav a {
+      position: relative;
+      display: block;
+      padding: var(--s12) 0;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .header__nav a[aria-current='page'] {
+      font-weight: 500;
+    }
+
+    /* Linjen over det aktive ord */
+    .header__nav a[aria-current='page']::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--vin);
+    }
+  }
+
+  @media (hover: hover) {
+    .header__nav a:hover {
+      color: var(--vin);
+    }
+  }
+</style>
