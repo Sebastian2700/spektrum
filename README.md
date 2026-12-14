@@ -5,8 +5,8 @@ Multimediedesigner | Erhvervsakademi København | 2026
 
 ## Om projektet
 
-SPEKTRUM er et eksamensprojekt, hvor vi udvikler en digital
-løsning for et selvstændigt smykkebrand.
+Dette er et eksamensprojekt, hvor vi udvikler en digital
+løsning for et selvstændigt smykkebrand SPEKTRUM.
 
 Formålet er at skabe en hjemmeside, der formidler brandets
 visuelle identitet og håndværk gennem et digitalt smykkearkiv,
